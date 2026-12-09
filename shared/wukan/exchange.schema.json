@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:workbench:wukan-exchange:2.0",
+  "title": "新品工作台五看研究交换数据 v2.0",
+  "description": "一个研究项目的一个版本。所有包内ID引用应存在；方向对象的direction_id为包内概念引用键，concept_id为已有工作台概念ID。既有月度任务/研究批次/概念和机会库ID在导入时与数据库核对。JSON Schema只校验结构，引用、审批及计算规则由服务端执行。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "package_id", "project", "findings", "evidence_refs", "evidence_links", "metrics", "benchmarks", "surveys", "directions", "gaps", "decisions", "assets"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "package_id": {"$ref": "#/$defs/id"},
+    "exported_at": {"type": ["string", "null"], "format": "date-time"},
+    "project": {"$ref": "#/$defs/project"},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "evidence_links": {"type": "array", "items": {"$ref": "#/$defs/evidence_link"}},
+    "metrics": {"type": "array", "items": {"$ref": "#/$defs/metric"}},
+    "benchmarks": {"type": "array", "items": {"$ref": "#/$defs/benchmark"}},
+    "surveys": {"type": "array", "items": {"$ref": "#/$defs/survey"}},
+    "directions": {"type": "array", "items": {"$ref": "#/$defs/direction"}},
+    "gaps": {"type": "array", "items": {"$ref": "#/$defs/gap"}},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 200},
+    "text": {"type": "string"},
+    "nonempty": {"type": "string", "minLength": 1},
+    "nullable_text": {"type": ["string", "null"]},
+    "nullable_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "id_list": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "string_list": {"type": "array", "items": {"type": "string"}},
+    "nullable_number": {"type": ["number", "null"]},
+    "nullable_nonnegative": {"type": ["number", "null"], "minimum": 0},
+    "nullable_positive": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "nullable_positive_int": {"type": ["integer", "null"], "minimum": 1},
+    "nullable_nonnegative_int": {"type": ["integer", "null"], "minimum": 0},
+    "nullable_date": {"type": ["string", "null"], "format": "date"},
+    "nullable_datetime": {"type": ["string", "null"], "format": "date-time"},
+    "verification": {"enum": ["verified", "reported", "estimated", "unverified"]},
+    "strength": {"enum": ["high", "medium", "low", "insufficient"]},
+    "stage": {"enum": ["exploration", "concept_screening", "deep_research", "product_validation"]},
+    "target_kind": {"enum": ["project", "finding", "metric", "survey", "benchmark", "concept", "definition_item"]},
+    "fill_status": {"enum": ["missing", "draft", "filled_pending_review", "confirmed", "deferred", "not_applicable"]},
+    "gap_status": {"enum": ["pending", "in_progress", "filled_pending_review", "confirmed", "deferred", "not_applicable", "closed_unresolved"]},
+    "section_id": {"enum": ["macro", "industry", "competition", "product", "consumer", "opportunity"]},
+    "dimension_list": {"type": "array", "uniqueItems": true, "items": {"enum": ["Purpose", "Product", "Profit", "Position", "Place", "Promotion"]}},
+    "slot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["target_kind", "target_id", "field_key", "required_stage", "required", "applicable", "blocking"],
+      "properties": {
+        "target_kind": {"$ref": "#/$defs/target_kind"}, "target_id": {"$ref": "#/$defs/id"}, "field_key": {"$ref": "#/$defs/nonempty"},
+        "required_stage": {"$ref": "#/$defs/stage"}, "required": {"type": "boolean"}, "applicable": {"type": "boolean"}, "blocking": {"type": "boolean"},
+        "defer_reason": {"$ref": "#/$defs/nullable_text"}, "reviewed_by": {"$ref": "#/$defs/nullable_id"}
+      }
+    },
+    "project": {
+      "type": "object", "additionalProperties": false,
+      "required": ["project_id", "title", "category_key", "category_label", "entry_type", "structure_variant", "status", "revision_id", "revision_number", "stage"],
+      "properties": {
+        "project_id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/nonempty"}, "category_key": {"$ref": "#/$defs/nonempty"}, "category_label": {"$ref": "#/$defs/nonempty"},
+        "entry_type": {"enum": ["market_opportunity", "existing_concept"]}, "structure_variant": {"enum": ["A", "B"]},
+        "status": {"enum": ["draft", "researching", "review_pending", "more_evidence", "deep_research", "completed", "on_hold", "archived"]},
+        "revision_id": {"$ref": "#/$defs/id"}, "revision_number": {"type": "integer", "minimum": 1}, "parent_revision_id": {"$ref": "#/$defs/nullable_id"},
+        "monthly_task_ids": {"$ref": "#/$defs/id_list"}, "research_run_ids": {"$ref": "#/$defs/id_list"}, "existing_concept_ids": {"$ref": "#/$defs/id_list"},
+        "owner_id": {"$ref": "#/$defs/nullable_id"}, "reviewer_id": {"$ref": "#/$defs/nullable_id"},
+        "theme": {"$ref": "#/$defs/text"}, "current_state": {"$ref": "#/$defs/text"}, "goal": {"$ref": "#/$defs/text"}, "preface": {"$ref": "#/$defs/text"},
+        "stage": {"$ref": "#/$defs/stage"}, "scope": {"type": "object"}, "shared_design": {"type": "object"},
+        "required_slots": {"type": "array", "items": {"$ref": "#/$defs/slot"}}, "finalized_at": {"$ref": "#/$defs/nullable_datetime"},
+        "finalized_by": {"$ref": "#/$defs/nullable_id"}, "created_at": {"$ref": "#/$defs/nullable_datetime"}, "updated_at": {"$ref": "#/$defs/nullable_datetime"}
+      }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["finding_id", "section_id", "module_id", "heading", "claim_type", "strength", "fill_status"],
+      "properties": {
+        "finding_id": {"$ref": "#/$defs/id"}, "section_id": {"$ref": "#/$defs/section_id"}, "module_id": {"$ref": "#/$defs/nonempty"},
+        "sort_order": {"type": "integer"}, "heading": {"$ref": "#/$defs/nonempty"}, "body": {"$ref": "#/$defs/text"}, "claim_type": {"enum": ["fact", "inference", "hypothesis"]},
+        "implication": {"$ref": "#/$defs/text"}, "strength": {"$ref": "#/$defs/strength"}, "metric_ids": {"$ref": "#/$defs/id_list"}, "asset_refs": {"$ref": "#/$defs/id_list"}, "fill_status": {"$ref": "#/$defs/fill_status"}
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_id", "source_type", "source_name", "locator", "excerpt", "verification_status"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/id"}, "source_type": {"enum": ["opportunity_library", "public_web", "official_document", "research_paper", "internal_report", "survey", "sku_audit", "attachment", "historical_proposal"]},
+        "source_name": {"$ref": "#/$defs/nonempty"}, "source_nature": {"$ref": "#/$defs/nullable_text"}, "opportunity_item_id": {"$ref": "#/$defs/nullable_id"},
+        "opportunity_code": {"$ref": "#/$defs/nullable_text"}, "opportunity_version": {"$ref": "#/$defs/nullable_positive_int"}, "parent_evidence_id": {"$ref": "#/$defs/nullable_id"},
+        "publisher": {"$ref": "#/$defs/nullable_text"}, "url": {"type": ["string", "null"], "format": "uri"}, "file_asset_id": {"$ref": "#/$defs/nullable_id"},
+        "locator": {"$ref": "#/$defs/nonempty"}, "excerpt": {"$ref": "#/$defs/nonempty"}, "publish_date": {"$ref": "#/$defs/nullable_date"}, "effective_date": {"$ref": "#/$defs/nullable_date"},
+        "collected_at": {"$ref": "#/$defs/nullable_datetime"}, "region": {"$ref": "#/$defs/nullable_text"}, "period_label": {"$ref": "#/$defs/nullable_text"},
+        "period_start": {"$ref": "#/$defs/nullable_date"}, "period_end": {"$ref": "#/$defs/nullable_date"}, "verification_status": {"$ref": "#/$defs/verification"},
+        "origin_group_key": {"$ref": "#/$defs/nullable_text"}, "internal_access": {"type": "boolean"}, "verified_by": {"$ref": "#/$defs/nullable_id"}, "verified_at": {"$ref": "#/$defs/nullable_datetime"}
+      }
+    },
+    "evidence_link": {
+      "type": "object", "additionalProperties": false,
+      "required": ["link_id", "evidence_id", "target_kind", "target_id", "relation", "basis", "boundary", "strength"],
+      "properties": {
+        "link_id": {"$ref": "#/$defs/id"}, "evidence_id": {"$ref": "#/$defs/id"}, "target_kind": {"$ref": "#/$defs/target_kind"}, "target_id": {"$ref": "#/$defs/id"}, "field_key": {"$ref": "#/$defs/nullable_text"},
+        "relation": {"enum": ["supports", "partial", "contradicts"]}, "basis": {"$ref": "#/$defs/nonempty"}, "boundary": {"$ref": "#/$defs/nonempty"}, "strength": {"$ref": "#/$defs/strength"}
+      }
+    },
+    "metric": {
+      "type": "object", "additionalProperties": false,
+      "required": ["metric_id", "name", "unit", "metric_kind", "period_applicable", "verification_status"],
+      "properties": {
+        "metric_id": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/nonempty"}, "value": {"$ref": "#/$defs/nullable_number"}, "value_min": {"$ref": "#/$defs/nullable_number"}, "value_max": {"$ref": "#/$defs/nullable_number"}, "raw_text": {"$ref": "#/$defs/nullable_text"},
+        "unit": {"$ref": "#/$defs/nonempty"}, "metric_kind": {"enum": ["actual", "forecast", "target", "survey_intent", "estimate"]},
+        "category_scope": {"$ref": "#/$defs/nullable_text"}, "market": {"$ref": "#/$defs/nullable_text"}, "channel_scope": {"$ref": "#/$defs/nullable_text"}, "period_label": {"$ref": "#/$defs/nullable_text"},
+        "period_start": {"$ref": "#/$defs/nullable_date"}, "period_end": {"$ref": "#/$defs/nullable_date"}, "comparison_period": {"$ref": "#/$defs/nullable_text"}, "period_applicable": {"type": "boolean"},
+        "denominator": {"$ref": "#/$defs/nullable_positive_int"}, "numerator": {"$ref": "#/$defs/nullable_nonnegative_int"}, "denominator_definition": {"$ref": "#/$defs/nullable_text"},
+        "survey_id": {"$ref": "#/$defs/nullable_id"}, "question_id": {"$ref": "#/$defs/nullable_text"}, "benchmark_id": {"$ref": "#/$defs/nullable_id"}, "direction_id": {"$ref": "#/$defs/nullable_id"},
+        "evidence_ids": {"$ref": "#/$defs/id_list"}, "verification_status": {"$ref": "#/$defs/verification"}, "notes": {"$ref": "#/$defs/nullable_text"}
+      }
+    },
+    "price": {
+      "type": "object", "additionalProperties": false,
+      "required": ["currency", "price_type"],
+      "properties": {
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}, "price_type": {"enum": ["retail", "promotion", "wholesale", "target", "other"]},
+        "amount": {"$ref": "#/$defs/nullable_nonnegative"}, "amount_min": {"$ref": "#/$defs/nullable_nonnegative"}, "amount_max": {"$ref": "#/$defs/nullable_nonnegative"},
+        "net_weight": {"$ref": "#/$defs/nullable_positive"}, "net_weight_unit": {"enum": ["g", "kg", null]}, "units_per_pack": {"$ref": "#/$defs/nullable_positive_int"},
+        "weight_basis": {"enum": ["whole_pack", "one_unit", null]}, "observed_date": {"$ref": "#/$defs/nullable_date"}, "sku_or_spec": {"$ref": "#/$defs/nullable_text"},
+        "target_per_100g_min": {"$ref": "#/$defs/nullable_nonnegative"}, "target_per_100g_max": {"$ref": "#/$defs/nullable_nonnegative"},
+        "calculated_per_100g": {"$ref": "#/$defs/nullable_nonnegative"}, "calculated_per_100g_min": {"$ref": "#/$defs/nullable_nonnegative"}, "calculated_per_100g_max": {"$ref": "#/$defs/nullable_nonnegative"}
+      }
+    },
+    "benchmark": {
+      "type": "object", "additionalProperties": false,
+      "required": ["benchmark_id", "sku_key", "product_name"],
+      "properties": {
+        "benchmark_id": {"$ref": "#/$defs/id"}, "sku_key": {"$ref": "#/$defs/nonempty"}, "product_key": {"$ref": "#/$defs/nullable_text"}, "brand": {"$ref": "#/$defs/nullable_text"}, "product_name": {"$ref": "#/$defs/nonempty"},
+        "market": {"$ref": "#/$defs/nullable_text"}, "channel": {"$ref": "#/$defs/nullable_text"}, "observed_date": {"$ref": "#/$defs/nullable_date"}, "category": {"$ref": "#/$defs/nullable_text"},
+        "base": {"$ref": "#/$defs/nullable_text"}, "shape": {"$ref": "#/$defs/nullable_text"}, "texture": {"$ref": "#/$defs/nullable_text"}, "process": {"$ref": "#/$defs/nullable_text"}, "flavor": {"$ref": "#/$defs/nullable_text"}, "ingredient_list": {"$ref": "#/$defs/nullable_text"},
+        "selling_points": {"$ref": "#/$defs/string_list"}, "nutrition_observations": {"type": "array", "items": {"type": "object"}}, "price": {"anyOf": [{"$ref": "#/$defs/price"}, {"type": "null"}]},
+        "market_stage": {"$ref": "#/$defs/nullable_text"}, "performance_metric_ids": {"$ref": "#/$defs/id_list"}, "evidence_ids": {"$ref": "#/$defs/id_list"}, "asset_refs": {"$ref": "#/$defs/id_list"}
+      }
+    },
+    "question": {
+      "type": "object", "additionalProperties": false,
+      "required": ["question_id", "question_text"],
+      "properties": {
+        "question_id": {"$ref": "#/$defs/id"}, "question_text": {"$ref": "#/$defs/nonempty"}, "valid_n": {"$ref": "#/$defs/nullable_positive_int"}, "response_type": {"$ref": "#/$defs/nullable_text"}, "score_definition": {"$ref": "#/$defs/nullable_text"}, "metric_ids": {"$ref": "#/$defs/id_list"}
+      }
+    },
+    "survey": {
+      "type": "object", "additionalProperties": false,
+      "required": ["survey_id", "title", "method"],
+      "properties": {
+        "survey_id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/nonempty"}, "method": {"enum": ["UA", "qualitative", "quantitative", "concept_test", "sensory_test", "lab_test", "retail_audit", "other", "unknown"]},
+        "research_date": {"$ref": "#/$defs/nullable_date"}, "recruitment_scope": {"$ref": "#/$defs/nullable_text"}, "eligible_audience": {"$ref": "#/$defs/nullable_text"}, "sample_total": {"$ref": "#/$defs/nullable_positive_int"},
+        "sample_valid": {"$ref": "#/$defs/nullable_positive_int"}, "sampling_method": {"$ref": "#/$defs/nullable_text"}, "direction_id": {"$ref": "#/$defs/nullable_id"}, "concept_revision": {"$ref": "#/$defs/nullable_text"},
+        "instrument": {"$ref": "#/$defs/nullable_text"}, "questions": {"type": "array", "items": {"$ref": "#/$defs/question"}}, "evidence_ids": {"$ref": "#/$defs/id_list"}, "notes": {"$ref": "#/$defs/nullable_text"}
+      }
+    },
+    "definition_item": {
+      "type": "object", "additionalProperties": false,
+      "required": ["definition_item_id", "row_id", "fill_status"],
+      "properties": {
+        "definition_item_id": {"$ref": "#/$defs/id"},
+        "row_id": {"enum": ["p.brand", "p.name", "p.category", "p.standard", "p.base.shape", "p.base.size", "p.base.texture", "p.base.color", "p.flavor.origin", "p.flavor.taste", "p.pack.spec", "p.pack.form", "p.pack.material", "p.pack.look", "p.ingredients", "p.shelf_life", "p.benefit", "profit.retail_price", "profit.margin", "profit.cost", "profit.price_chain", "position.people", "position.market", "position.track", "place.channel", "promotion.claim", "promotion.content"]},
+        "value": {"$ref": "#/$defs/nullable_text"}, "design_basis": {"$ref": "#/$defs/nullable_text"}, "fill_status": {"$ref": "#/$defs/fill_status"},
+        "evidence_ids": {"$ref": "#/$defs/id_list"}, "asset_refs": {"$ref": "#/$defs/id_list"}
+      }
+    },
+    "direction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["direction_id", "name", "one_liner"],
+      "properties": {
+        "direction_id": {"$ref": "#/$defs/id"}, "concept_id": {"$ref": "#/$defs/nullable_id"}, "name": {"$ref": "#/$defs/nonempty"}, "product_name": {"$ref": "#/$defs/nullable_text"}, "product_category": {"$ref": "#/$defs/nullable_text"}, "brand_name": {"$ref": "#/$defs/nullable_text"},
+        "one_liner": {"$ref": "#/$defs/nonempty"}, "audience": {"$ref": "#/$defs/nullable_text"}, "scenario_task": {"$ref": "#/$defs/nullable_text"}, "need_claim": {"$ref": "#/$defs/nullable_text"},
+        "reference_alternatives": {"$ref": "#/$defs/nullable_text"}, "differentiation": {"$ref": "#/$defs/nullable_text"}, "purchase_hypothesis": {"$ref": "#/$defs/nullable_text"}, "purpose": {"$ref": "#/$defs/nullable_text"},
+        "position_people": {"$ref": "#/$defs/nullable_text"}, "position_market": {"$ref": "#/$defs/nullable_text"}, "position_track": {"$ref": "#/$defs/nullable_text"}, "benefit_hypothesis": {"$ref": "#/$defs/nullable_text"},
+        "health_target": {"type": ["object", "null"]}, "regulatory_review": {"type": ["object", "null"]}, "risks": {"$ref": "#/$defs/nullable_text"}, "validation_plan": {"$ref": "#/$defs/nullable_text"},
+        "price_options": {"type": "array", "items": {"$ref": "#/$defs/price"}}, "benchmark_ids": {"$ref": "#/$defs/id_list"}, "asset_refs": {"$ref": "#/$defs/id_list"},
+        "definition_items": {"type": "array", "items": {"$ref": "#/$defs/definition_item"}}, "screening": {"enum": ["deep_research", "more_evidence", "hold", null]}, "covered_dimensions": {"$ref": "#/$defs/dimension_list"}, "deferred_dimensions": {"$ref": "#/$defs/dimension_list"}
+      }
+    },
+    "gap": {
+      "type": "object", "additionalProperties": false,
+      "required": ["gap_id", "target_kind", "target_id", "field_key", "metric_name", "required_caliber", "judgment_to_verify", "required_stage", "blocking", "status"],
+      "properties": {
+        "gap_id": {"$ref": "#/$defs/id"}, "template_id": {"$ref": "#/$defs/nullable_id"}, "target_kind": {"$ref": "#/$defs/target_kind"}, "target_id": {"$ref": "#/$defs/id"}, "field_key": {"$ref": "#/$defs/nonempty"},
+        "metric_name": {"$ref": "#/$defs/nonempty"}, "suggested_source": {"$ref": "#/$defs/nullable_text"}, "required_caliber": {"$ref": "#/$defs/nonempty"}, "judgment_to_verify": {"$ref": "#/$defs/nonempty"},
+        "required_stage": {"$ref": "#/$defs/stage"}, "blocking": {"type": "boolean"}, "owner_id": {"$ref": "#/$defs/nullable_id"}, "due_date": {"$ref": "#/$defs/nullable_date"}, "status": {"$ref": "#/$defs/gap_status"},
+        "filled_value": {"$ref": "#/$defs/nullable_text"}, "filled_metric_ids": {"$ref": "#/$defs/id_list"}, "evidence_ids": {"$ref": "#/$defs/id_list"}, "reviewed_by": {"$ref": "#/$defs/nullable_id"},
+        "reviewed_at": {"$ref": "#/$defs/nullable_datetime"}, "defer_reason": {"$ref": "#/$defs/nullable_text"}, "existing_validation_task_id": {"$ref": "#/$defs/nullable_id"}
+      }
+    },
+    "decision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["decision_id", "target_kind", "target_id", "stage", "decision", "reason", "reviewer_id", "decided_at"],
+      "properties": {
+        "decision_id": {"$ref": "#/$defs/id"}, "target_kind": {"enum": ["project", "concept"]}, "target_id": {"$ref": "#/$defs/id"}, "stage": {"$ref": "#/$defs/stage"},
+        "decision": {"enum": ["proceed_validation", "more_evidence", "adjust", "hold"]}, "reason": {"$ref": "#/$defs/nonempty"}, "next_steps": {"$ref": "#/$defs/nullable_text"}, "evidence_ids": {"$ref": "#/$defs/id_list"}, "reviewer_id": {"$ref": "#/$defs/id"}, "decided_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["asset_id", "file_name", "role"],
+      "properties": {
+        "asset_id": {"$ref": "#/$defs/id"}, "file_name": {"$ref": "#/$defs/nonempty"}, "mime_type": {"$ref": "#/$defs/nullable_text"}, "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-fA-F]{64}$"},
+        "role": {"enum": ["source_image", "benchmark_reference", "concept_illustration", "prototype", "test_record", "other"]}, "source_locator": {"$ref": "#/$defs/nullable_text"}, "relative_path": {"$ref": "#/$defs/nullable_text"}, "access_scope": {"$ref": "#/$defs/nullable_text"}
+      }
+    }
+  }
+}

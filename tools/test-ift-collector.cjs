@@ -1,0 +1,47 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { run, publishedDay, validateDate, normalizeItem } = require('./ift-collector.cjs');
+const config = '<script type="application/json">{"apiEndpoint":"/api/articlelistingapi/content"}</script>';
+const row = (id, day = '2026-11-04') => ({ title: `Food study ${id}`, description: '<p>Public <b>abstract</b> &amp; facts.</p>', publishDate: day + 'T00:00:00', url: '/food-technology-magazine/study-' + id });
+const options = payload => ({ from: '2026-11-04', to: '2026-11-06', audit: false, pause: async () => {}, fetch: async url => url.includes('/api/') ? { ok: true, json: async () => payload(new URL(url)) } : { ok: true, text: async () => config } });
+(async () => {
+  assert.equal(publishedDay('2026-11-04T23:30:00-06:00'), '2026-11-04');
+  assert.equal(publishedDay('2026-11-04T00:00:00'), '2026-11-04');
+  assert.throws(() => validateDate('2026-02-30'));
+  assert.throws(() => publishedDay('not-a-date'));
+  assert.throws(() => normalizeItem({ ...row(1), url: 'https://unrelated.example/article' }));
+  assert.equal(normalizeItem({ ...row(1), url: '/about-us/press/press-releases/ift-webinar-emerging-food-safety-risks' }).link, 'https://www.ift.org/about-us/press/press-releases/ift-webinar-emerging-food-safety-risks');
+  assert.equal(normalizeItem({ ...row(1), url: '/omnivore-podcast/ep-93-scidish-getting-ahead-of-the-next-food-safety-threats' }).link, 'https://www.ift.org/omnivore-podcast/ep-93-scidish-getting-ahead-of-the-next-food-safety-threats');
+  assert.throws(() => normalizeItem({ ...row(1), url: '/trends-and-learning/search-trends-learning/?q=test' }));
+  assert.throws(() => normalizeItem({ ...row(1), url: 'https://www.ift.org:8443/news/article' }));
+  assert.throws(() => normalizeItem({ ...row(1), url: 'https://evil.example/about-us/press/press-releases/fake' }));
+  assert.equal(normalizeItem({ ...row(1), url: 'https://ift.onlinelibrary.wiley.com/doi/10.1111/123?af=R' }).link, 'https://ift.onlinelibrary.wiley.com/doi/10.1111/123');
+  const good = await run(options(url => ({ success: true, totalCount: 12, items: url.searchParams.get('page') === '1' ? Array.from({ length: 10 }, (_, i) => row(i)) : [row(10, '2026-11-04'), row(11, '2026-11-03')] })));
+  assert.equal(good.complete, true); assert.equal(good.items.length, 11); assert.equal(good.coverage.pages.length, 2);
+  assert.equal(good.items[0].summary, 'Public abstract & facts.');
+  const duplicate = await run(options(url => ({ success: true, totalCount: 11, items: url.searchParams.get('page') === '1' ? Array.from({ length: 10 }, (_, i) => row(i)) : [row(0)] })));
+  assert.equal(duplicate.complete, false); assert.deepEqual(duplicate.items, []);
+  const incomplete = await run(options(() => ({ success: true, totalCount: 12, items: [row(1)] })));
+  assert.equal(incomplete.complete, false); assert.deepEqual(incomplete.items, []);
+  const changedTotal = await run(options(url => ({ success: true, totalCount: url.searchParams.get('page') === '1' ? 11 : 12, items: url.searchParams.get('page') === '1' ? Array.from({ length: 10 }, (_, i) => row(i)) : [row(10), row(11)] })));
+  assert.equal(changedTotal.complete, false);
+  const empty = await run(options(() => ({ success: true, totalCount: 0, items: [] })));
+  assert.equal(empty.complete, true); assert.deepEqual(empty.items, []);
+  const blocked = await run({ ...options(() => {}), fetch: async () => ({ ok: false, status: 429 }) });
+  assert.equal(blocked.complete, false); assert.match(blocked.failures[0], /429/); assert.deepEqual(blocked.items, []);
+  let attempts = 0;
+  const transient = await run({ ...options(() => ({ success: true, totalCount: 0, items: [] })), fetch: async url => {
+    if (!url.includes('/api/')) { attempts++; if (attempts < 3) { const e = new TypeError('fetch failed'); e.cause = { code: 'EAI_AGAIN' }; throw e; } return { ok: true, text: async () => config }; }
+    return { ok: true, json: async () => ({ success: true, totalCount: 0, items: [] }) };
+  }});
+  assert.equal(transient.complete, true); assert.equal(attempts, 3);
+  let failedAttempts = 0;
+  const dnsFailure = await run({ ...options(() => ({})), fetch: async () => { failedAttempts++; const e = new TypeError('fetch failed'); e.cause = { code: 'EAI_AGAIN' }; throw e; } });
+  assert.equal(dnsFailure.complete, false); assert.equal(failedAttempts, 3); assert.match(dnsFailure.failures[0], /域名解析失败.*EAI_AGAIN/); assert.deepEqual(dnsFailure.items, []);
+  let limitedAttempts = 0;
+  const limited = await run({ ...options(() => ({})), fetch: async () => { limitedAttempts++; return { ok: false, status: 429 }; } });
+  assert.equal(limitedAttempts, 1); assert.match(limited.failures[0], /429/);
+  const months = await run({ ...options(url => ({ success: true, totalCount: 1, items: [row(url.searchParams.get('publishedMonth'), url.searchParams.get('publishedMonth') === '10' ? '2026-10-31' : '2026-11-01')] })), from: '2026-10-31', to: '2026-11-01' });
+  assert.equal(months.complete, true); assert.equal(months.items.length, 2); assert.deepEqual(months.coverage.months, ['2026-10', '2026-11']);
+  console.log('IFT collector: date boundaries, pagination, cross-month range, empty results, foreign links, partial failure and rate limiting passed.');
+})().catch(error => { console.error(error); process.exitCode = 1; });

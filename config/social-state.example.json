@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "platforms": {
+    "xiaohongshu": {
+      "keywords": [
+        "零食新品",
+        "山姆新品零食",
+        "盒马新品零食",
+        "沃尔玛新品零食",
+        "开市客新品零食"
+      ],
+      "time": "08:00",
+      "enabled": false,
+      "validated": false,
+      "message": "Handoff copy: sign in and validate before enabling daily collection.",
+      "profiles": [
+        "https://www.xiaohongshu.com/user/profile/60cab9170000000001006faa"
+      ],
+      "mode": "accounts"
+    },
+    "douyin": {
+      "keywords": [
+        "零食新品",
+        "山姆新品零食",
+        "盒马新品零食",
+        "沃尔玛新品零食",
+        "开市客新品零食"
+      ],
+      "time": "08:00",
+      "enabled": false,
+      "validated": false,
+      "message": "Handoff copy: sign in and validate before enabling daily collection.",
+      "mode": "keywords",
+      "profiles": []
+    },
+    "weibo": {
+      "keywords": [
+        "零食新品",
+        "山姆新品零食",
+        "盒马新品零食",
+        "沃尔玛新品零食",
+        "开市客新品零食"
+      ],
+      "time": "08:00",
+      "enabled": false,
+      "validated": false,
+      "message": "Handoff copy: sign in and validate before enabling daily collection.",
+      "mode": "keywords",
+      "profiles": []
+    }
+  },
+  "jobs": []
+}

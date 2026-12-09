@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {organizeSocialText:f}=require('./dist/server/server/modules/intelligence/social-organizer');
+const a=f('新品合集','产品：抹茶饼干\n山姆售价29.9元，规格120g。含燕麦。','2026-10-20');
+assert.deepEqual(a.categoryTags,['饼干']);assert.deepEqual(a.channelTags,['山姆']);assert.deepEqual(a.flavorTags,['抹茶']);assert.ok(a.coreFacts.includes('29.9元'));assert.equal(a.publishDate.toISOString().slice(0,10),'2026-10-20');
+assert.equal(f('山姆新品','只有一段原文，渠道没有说明','10-20').publishDate,undefined);
+assert.deepEqual(f('山姆新品','只有一段原文，渠道没有说明').channelTags,[]);
+assert.equal(f('a','b','2026-02-30').publishDate,undefined);
+assert.equal(f('a','b','编辑于2026-10-20').publishDate,undefined);
+assert.equal(f('a','b','2099-01-01').publishDate,undefined);
+assert.equal(f('合集','产品：饼干\n产品：蛋糕').objectName,undefined);
+console.log('PASS: evidence-only tags, prices, dates, ambiguous products');

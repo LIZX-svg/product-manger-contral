@@ -1,0 +1,367 @@
+:root {
+  /* 陶土净台风格 CSS 变量 — terracotta-console */
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --fg: #1c1b1a;
+  --muted: #6b6964;
+  --border: #e6e4e0;
+  --accent: #c96442;
+  --good: #2f7d4a;
+  --bad: #b53a2a;
+
+  /* elevate override for light terracotta — subtle warm darkening */
+  --elevate-1: rgba(28, 27, 26, 0.03);
+  --elevate-2: rgba(28, 27, 26, 0.06);
+
+  --button-outline: rgba(28, 27, 26, 0.08);
+  --badge-outline: rgba(28, 27, 26, 0.06);
+
+  --opaque-button-border-intensity: -8;
+
+  /* Backgrounds — terracotta-console warm light palette */
+  --background: #fafaf9;     /* warm off-white page base */
+  --foreground: #1c1b1a;     /* warm black, not pure black */
+  --card: #ffffff;           /* pure white surface for cards/panels */
+  --card-foreground: #1c1b1a;
+  --popover: #ffffff;
+  --popover-foreground: #1c1b1a;
+
+  /* Primary = terracotta accent (唯一强调色，预算严格：主按钮 + 唯一主图表) */
+  --primary: #c96442;
+  --primary-foreground: #ffffff;
+
+  --secondary: #fafaf9;      /* same as bg — used for nav active/hover, pill bg */
+  --secondary-foreground: #1c1b1a;
+
+  --muted-bg: #fafaf9;
+  --muted-foreground: #6b6964;
+
+  --accent: #c96442;
+  --accent-foreground: #ffffff;
+
+  --info: #c96442;
+  --info-foreground: #ffffff;
+
+  --destructive: #b53a2a;     /* bad — 预警/下跌负向，与 accent 区分 */
+  --destructive-foreground: #ffffff;
+
+  --success: #2f7d4a;         /* good — 正向增长 */
+  --success-foreground: #ffffff;
+
+  --warning: #c96442;         /* warn 复用 accent 色（同属暖橙系） */
+  --warning-foreground: #ffffff;
+
+  --border: #e6e4e0;          /* warm grey border — 所有描边 */
+  --input: #e6e4e0;
+  --ring: #c96442;
+
+  /* Chart palette — main chart uses accent; rest use muted */
+  --chart-1: #c96442;
+  --chart-2: #6b6964;
+  --chart-3: #e6e4e0;
+  --chart-4: #2f7d4a;
+  --chart-5: #b53a2a;
+
+  /* Sidebar — white surface with right border */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1c1b1a;
+  --sidebar-primary: #c96442;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fafaf9;    /* nav hover/active = page bg */
+  --sidebar-accent-foreground: #1c1b1a;
+  --sidebar-border: #e6e4e0;
+  --sidebar-ring: #c96442;
+
+  /* Computed borders */
+  --primary-border: hsl(from #c96442 h s calc(l + var(--opaque-button-border-intensity)));
+  --secondary-border: #e6e4e0;
+  --destructive-border: hsl(from #b53a2a h s calc(l + var(--opaque-button-border-intensity)));
+  --accent-border: hsl(from #c96442 h s calc(l + var(--opaque-button-border-intensity)));
+  --muted-border: #e6e4e0;
+
+  /* Typography — system font stack, NO webfont */
+  --font-sans:
+    -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Microsoft Yahei', 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-serif:
+    ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+
+  --radius: 0.625rem; /* 10px card rounding */
+
+  /* All shadows disabled — zero shadow system */
+  --shadow-x: 0px;
+  --shadow-y: 0px;
+  --shadow-blur: 0px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0;
+  --shadow-color: transparent;
+  --shadow-2xs: none !important;
+  --shadow-xs: none !important;
+  --shadow-sm: none !important;
+  --shadow: none !important;
+  --shadow-md: none !important;
+  --shadow-lg: none !important;
+  --shadow-xl: none !important;
+  --shadow-2xl: none !important;
+
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-bg);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: 0.375rem;   /* 6px control rounding */
+  --radius-md: 0.5rem;
+  --radius-lg: var(--radius); /* 10px card rounding */
+  --radius-xl: calc(var(--radius) + 2px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+}
+
+@layer utilities {
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: var(--muted-foreground);
+    pointer-events: none;
+  }
+
+  .no-default-hover-elevate {}
+  .no-default-active-elevate {}
+
+  /* elevate system — subtle warm darkening overlay */
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  :where(.hover-elevate:not(.no-default-hover-elevate)),
+  :where(.active-elevate:not(.no-default-active-elevate)),
+  :where(.hover-elevate-2:not(.no-default-hover-elevate)),
+  :where(.active-elevate-2:not(.no-default-active-elevate)) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-hover-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+
+  /* Micro label utility — 11px uppercase wide tracking muted */
+  .micro-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  /* KPI label — 12px uppercase 0.05em muted */
+  .kpi-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  /* Panel card base — 10px radius + 1px border, no shadow, white bg */
+  .panel-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  /* 响应式安全：中文段落自然换行，长 URL 可断 */
+  .break-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* 表格在窄屏横向滚动 */
+  .table-scroll-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 标签组自动换行 */
+  .tag-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+}
+
+/* 打印样式 —— 月报 PDF 导出 */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  /* 隐藏导航栏、侧边栏、按钮区 */
+  body {
+    background: #ffffff !important;
+    color: #1c1b1a !important;
+  }
+
+  /* 隐藏布局容器内的导航 */
+  nav,
+  header,
+  [class*="sidebar"],
+  [class*="side-bar"],
+  [data-testid="sidebar"] {
+    display: none !important;
+  }
+
+  /* 只显示 print-report 容器内容 */
+  body > *:not(:has(.print-report)),
+  .no-print,
+  button,
+  [role="button"] {
+    display: none !important;
+  }
+
+  .print-report,
+  .print-report *,
+  main:has(.print-report),
+  main:has(.print-report) * {
+    display: revert !important;
+  }
+
+  .print-report {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* 卡片去描边，省墨 */
+  .print-report .border {
+    border-color: #e6e4e0 !important;
+    border-width: 1px !important;
+  }
+
+  .print-report .shadow,
+  .print-report .shadow-md,
+  .print-report .shadow-lg {
+    box-shadow: none !important;
+  }
+
+  /* 强制显示背景色（浏览器可能默认关闭，但我们仍声明） */
+  .print-report * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 避免卡片、段落被分页切断 */
+  .print-report .card,
+  .print-report [class*="card"] {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-report h1,
+  .print-report h2,
+  .print-report h3 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}

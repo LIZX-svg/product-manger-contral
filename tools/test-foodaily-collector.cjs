@@ -1,0 +1,27 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { run, parsePage, parseArticle, validateDate } = require('./foodaily-collector.cjs');
+const row = (id, date) => `<div class="news-wrapper"><div class="news-title"><a class="search-content" href="https://www.foodaily.com/articles/${id}">中文文章${id}</a></div><div class="news-text">中文摘要。</div><div class="news-user-time"><div class="float-right">${date.replaceAll('-', '.')}</div></div></div>`;
+const page = n => '<title>Foodaily每日食品</title><div class="news-list" id="load-list">' + (n === 1 ? [row(1, '2026-11-06'), row(2, '2026-11-05'), ...Array.from({ length: 13 }, (_, i) => row(i + 3, '2026-11-04'))] : [row(16, '2026-11-03')]).join('') + '</div>' + (n === 1 ? '<div class="pagination"><a rel="next" href="https://www.foodaily.com/articles?page=2">下一页</a></div>' : '') + '<aside>' + row(99, '2026-11-06') + '</aside>';
+const options = change => ({ from: '2026-11-05', to: '2026-11-06', audit: false, pause: async () => {}, fetch: async url => { const n = Number(new URL(url).searchParams.get('page') || 1); return change?.(n) || { ok: true, text: async () => page(n) }; } });
+(async () => {
+  const publicArticle = '<article class="article-content"><p>' + '蛋白水是含蛋白质的饮料。'.repeat(10) + '</p><script>ignored()</script></article>';
+  assert.ok(parseArticle(publicArticle).includes('蛋白水'));
+  assert.ok(!parseArticle(publicArticle).includes('ignored'));
+  assert.throws(() => parseArticle('<article>不匹配</article>'));
+  const detailed = await run({ ...options(n => null), includeFullText: true, fetch: async url => url.includes('/articles/') ? { ok: true, text: async () => publicArticle } : { ok: true, text: async () => page(Number(new URL(url).searchParams.get('page') || 1)) } });
+  assert.ok(detailed.complete); assert.ok(detailed.items.every(item => item.summary.includes('蛋白水')));
+  assert.throws(() => validateDate('2026-02-30'));
+  assert.equal(parsePage(page(1)).rows.length, 15);
+  assert.throws(() => parsePage(page(1).replace('articles?page=2', 'newsflashes?page=2')));
+  assert.throws(() => parsePage(page(1).replace('/articles/1"', '/articles/not-a-number"')));
+  const result = await run({ ...options(), verifyPagination: true });
+  assert.equal(result.complete, true, result.failures.join(';')); assert.equal(result.items.length, 2); assert.equal(result.coverage.pages.length, 2);
+  assert.equal(result.items[0].title, '中文文章1'); assert.ok(!result.items.some(i => i.link.endsWith('/99')));
+  const failed = await run({ ...options(n => n === 2 ? { ok: false, status: 429 } : null), verifyPagination: true });
+  assert.equal(failed.complete, false); assert.deepEqual(failed.items, []);
+  const duplicate = await run({ ...options(n => ({ ok: true, text: async () => n === 2 ? page(2).replace('/articles/16', '/articles/1') : page(1) })), verifyPagination: true });
+  assert.equal(duplicate.complete, false); assert.deepEqual(duplicate.items, []);
+  const empty = await run({ ...options(), from: '2026-11-03', to: '2026-11-03' }); assert.equal(empty.complete, true); assert.equal(empty.items.length, 1);
+  console.log('Foodaily: exact article list, Chinese dates, sidebar exclusion, pagination, duplicate and failure handling passed.');
+})().catch(error => { console.error(error); process.exitCode = 1; });

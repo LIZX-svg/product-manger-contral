@@ -1,0 +1,791 @@
+{
+  "sections": [
+    {
+      "id": "macro",
+      "label": "看宏观",
+      "modules": [
+        "macro.policy",
+        "macro.economy",
+        "macro.social",
+        "macro.technology",
+        "macro.ingredient"
+      ]
+    },
+    {
+      "id": "industry",
+      "label": "看行业",
+      "modules": [
+        "industry.market_size",
+        "industry.growth",
+        "industry.segment_structure",
+        "industry.category_trend"
+      ]
+    },
+    {
+      "id": "competition",
+      "label": "看竞争",
+      "modules": [
+        "competition.landscape",
+        "competition.concentration",
+        "competition.channel",
+        "competition.alternatives",
+        "competition.domestic_benchmark",
+        "competition.global_benchmark"
+      ]
+    },
+    {
+      "id": "product",
+      "label": "看产品",
+      "modules": [
+        "product.map",
+        "product.form_texture",
+        "product.ingredient_process",
+        "product.claim",
+        "product.price_spec",
+        "product.benchmark"
+      ]
+    },
+    {
+      "id": "consumer",
+      "label": "看消费者",
+      "modules": [
+        "consumer.profile",
+        "consumer.need_ua",
+        "consumer.scenario",
+        "consumer.preference",
+        "consumer.concept_test",
+        "consumer.switch",
+        "consumer.counterevidence"
+      ]
+    },
+    {
+      "id": "opportunity",
+      "label": "看机会",
+      "modules": [
+        "opportunity.synthesis",
+        "opportunity.whitespace",
+        "opportunity.implication",
+        "opportunity.direction"
+      ]
+    }
+  ],
+  "variants": {
+    "A": [
+      {
+        "label": "看宏观&行业",
+        "section_ids": [
+          "macro",
+          "industry"
+        ]
+      },
+      {
+        "label": "看竞争",
+        "section_ids": [
+          "competition"
+        ]
+      },
+      {
+        "label": "看产品",
+        "section_ids": [
+          "product"
+        ]
+      },
+      {
+        "label": "看消费者",
+        "section_ids": [
+          "consumer"
+        ]
+      },
+      {
+        "label": "看机会",
+        "section_ids": [
+          "opportunity"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "label": "看宏观",
+        "section_ids": [
+          "macro"
+        ]
+      },
+      {
+        "label": "看行业",
+        "section_ids": [
+          "industry"
+        ]
+      },
+      {
+        "label": "看竞争",
+        "section_ids": [
+          "competition",
+          "product"
+        ]
+      },
+      {
+        "label": "看消费者",
+        "section_ids": [
+          "consumer"
+        ]
+      },
+      {
+        "label": "看机会",
+        "section_ids": [
+          "opportunity"
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "p.brand",
+      "dimension": "Product",
+      "element": "品牌名",
+      "sub": ""
+    },
+    {
+      "id": "p.name",
+      "dimension": "Product",
+      "element": "产品名称",
+      "sub": ""
+    },
+    {
+      "id": "p.category",
+      "dimension": "Product",
+      "element": "产品类别",
+      "sub": ""
+    },
+    {
+      "id": "p.standard",
+      "dimension": "Product",
+      "element": "产品标准",
+      "sub": ""
+    },
+    {
+      "id": "p.base.shape",
+      "dimension": "Product",
+      "element": "胚体",
+      "sub": "形状"
+    },
+    {
+      "id": "p.base.size",
+      "dimension": "Product",
+      "element": "胚体",
+      "sub": "尺寸"
+    },
+    {
+      "id": "p.base.texture",
+      "dimension": "Product",
+      "element": "胚体",
+      "sub": "口感"
+    },
+    {
+      "id": "p.base.color",
+      "dimension": "Product",
+      "element": "胚体",
+      "sub": "外观颜色"
+    },
+    {
+      "id": "p.flavor.origin",
+      "dimension": "Product",
+      "element": "风味",
+      "sub": "原点"
+    },
+    {
+      "id": "p.flavor.taste",
+      "dimension": "Product",
+      "element": "风味",
+      "sub": "口味"
+    },
+    {
+      "id": "p.pack.spec",
+      "dimension": "Product",
+      "element": "包装",
+      "sub": "规格"
+    },
+    {
+      "id": "p.pack.form",
+      "dimension": "Product",
+      "element": "包装",
+      "sub": "形式"
+    },
+    {
+      "id": "p.pack.material",
+      "dimension": "Product",
+      "element": "包装",
+      "sub": "材质"
+    },
+    {
+      "id": "p.pack.look",
+      "dimension": "Product",
+      "element": "包装",
+      "sub": "外观质感"
+    },
+    {
+      "id": "p.ingredients",
+      "dimension": "Product",
+      "element": "配料表",
+      "sub": ""
+    },
+    {
+      "id": "p.shelf_life",
+      "dimension": "Product",
+      "element": "保质期要求",
+      "sub": ""
+    },
+    {
+      "id": "p.benefit",
+      "dimension": "Product",
+      "element": "核心卖点",
+      "sub": ""
+    },
+    {
+      "id": "profit.retail_price",
+      "dimension": "Profit",
+      "element": "零售价",
+      "sub": "",
+      "stage_note": "若未纳入价格研究，可延期"
+    },
+    {
+      "id": "profit.margin",
+      "dimension": "Profit",
+      "element": "毛利率门槛",
+      "sub": "",
+      "stage_note": "按项目配置延期"
+    },
+    {
+      "id": "profit.cost",
+      "dimension": "Profit",
+      "element": "成本结构",
+      "sub": "",
+      "stage_note": "按项目配置延期"
+    },
+    {
+      "id": "profit.price_chain",
+      "dimension": "Profit",
+      "element": "预估价盘",
+      "sub": "",
+      "stage_note": "按项目配置延期"
+    },
+    {
+      "id": "position.people",
+      "dimension": "Position",
+      "element": "人群定位",
+      "sub": ""
+    },
+    {
+      "id": "position.market",
+      "dimension": "Position",
+      "element": "市场定位",
+      "sub": ""
+    },
+    {
+      "id": "position.track",
+      "dimension": "Position",
+      "element": "赛道卡位",
+      "sub": ""
+    },
+    {
+      "id": "place.channel",
+      "dimension": "Place",
+      "element": "渠道策略",
+      "sub": "",
+      "stage_note": "按项目配置延期"
+    },
+    {
+      "id": "promotion.claim",
+      "dimension": "Promotion",
+      "element": "传播主张",
+      "sub": "",
+      "stage_note": "按项目配置延期"
+    },
+    {
+      "id": "promotion.content",
+      "dimension": "Promotion",
+      "element": "内容种草方向",
+      "sub": "",
+      "stage_note": "按项目配置延期"
+    }
+  ],
+  "legacy": [
+    {
+      "existing": "产品/宣称（卖点）",
+      "target_row_ids": [
+        "p.benefit"
+      ]
+    },
+    {
+      "existing": "胚体/形状",
+      "target_row_ids": [
+        "p.base.shape"
+      ]
+    },
+    {
+      "existing": "胚体/质构",
+      "target_row_ids": [
+        "p.base.texture"
+      ]
+    },
+    {
+      "existing": "胚体/外观",
+      "target_row_ids": [
+        "p.base.color"
+      ]
+    },
+    {
+      "existing": "风味1/原点",
+      "target_row_ids": [
+        "p.flavor.origin"
+      ]
+    },
+    {
+      "existing": "风味1/口味",
+      "target_row_ids": [
+        "p.flavor.taste"
+      ]
+    },
+    {
+      "existing": "风味1/滋味",
+      "target_row_ids": [
+        "p.flavor.taste"
+      ],
+      "note": "保留原滋味字段及语义，不合并覆盖"
+    },
+    {
+      "existing": "包装/规格及材质",
+      "target_row_ids": [
+        "p.pack.spec",
+        "p.pack.material"
+      ],
+      "note": "可解析时拆分，否则保留原文本待确认"
+    }
+  ],
+  "templates": [
+    {
+      "template_id": "G001",
+      "section_id": "industry",
+      "module_id": "industry.growth",
+      "target_kind": "project",
+      "field_key": "market_growth",
+      "metric_name": "线上销售规模与增速",
+      "suggested_source": "蝉魔方／情报通",
+      "required_caliber": "明确起止期及一致平台范围；分开销售额与销量",
+      "judgment_to_verify": "细分是否具有增长机会",
+      "required_stage": "concept_screening",
+      "default_blocking": "false",
+      "applicability": "项目研究线上市场时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G002",
+      "section_id": "competition",
+      "module_id": "competition.concentration",
+      "target_kind": "project",
+      "field_key": "market_concentration",
+      "metric_name": "各渠道市场份额与CR3/CR5",
+      "suggested_source": "蝉魔方／情报通／马上赢／魔镜",
+      "required_caliber": "注明销售额口径或销量口径及渠道、期间、品牌范围",
+      "judgment_to_verify": "市场是否存在竞争窗口",
+      "required_stage": "deep_research",
+      "default_blocking": "false",
+      "applicability": "项目研究竞争集中度时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G003",
+      "section_id": "competition",
+      "module_id": "competition.channel",
+      "target_kind": "project",
+      "field_key": "sku_audit",
+      "metric_name": "线下SKU盘点与陈列",
+      "suggested_source": "线下实地盘点",
+      "required_caliber": "记录日期、门店范围和去重SKU；默认单渠道10个多渠道30个",
+      "judgment_to_verify": "观察样本是否存在产品结构差异",
+      "required_stage": "deep_research",
+      "default_blocking": "false",
+      "applicability": "项目纳入线下渠道盘点时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G004",
+      "section_id": "consumer",
+      "module_id": "consumer.profile",
+      "target_kind": "project",
+      "field_key": "audience_profile",
+      "metric_name": "性别/年龄/城市线级/策略人群",
+      "suggested_source": "巨量云图／内部调研",
+      "required_caliber": "注明具体起止时间、人群包、样本和购买条件",
+      "judgment_to_verify": "目标人群是否与观察样本匹配",
+      "required_stage": "concept_screening",
+      "default_blocking": "false",
+      "applicability": "项目需要定量人群画像时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G005",
+      "section_id": "consumer",
+      "module_id": "consumer.need_ua",
+      "target_kind": "project",
+      "field_key": "qualitative_insight",
+      "metric_name": "FGD／U&A访谈",
+      "suggested_source": "内部定性调研",
+      "required_caliber": "注明研究方法、招募条件、场次、人数、编码口径",
+      "judgment_to_verify": "消费者真实需求与动机",
+      "required_stage": "concept_screening",
+      "default_blocking": "false",
+      "applicability": "现有需求依据不足时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G006",
+      "section_id": "consumer",
+      "module_id": "consumer.preference",
+      "target_kind": "project",
+      "field_key": "preference_survey",
+      "metric_name": "问卷偏好排序",
+      "suggested_source": "内部问卷／TMIC",
+      "required_caliber": "注明题号、有效N、人群条件、单选或多选",
+      "judgment_to_verify": "口味/价格/规格等偏好是否有依据",
+      "required_stage": "deep_research",
+      "default_blocking": "false",
+      "applicability": "需要定量确认偏好时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G007",
+      "section_id": "consumer",
+      "module_id": "consumer.concept_test",
+      "target_kind": "concept",
+      "field_key": "concept_test",
+      "metric_name": "概念测试六指标",
+      "suggested_source": "内部概念测试",
+      "required_caliber": "喜欢度/相关度/易懂/可信/新颖/购买意向；绑定具体概念版本和题目有效N及评分定义",
+      "judgment_to_verify": "消费者是否接受该版概念",
+      "required_stage": "product_validation",
+      "default_blocking": "false",
+      "applicability": "项目需要定量概念测试时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G008",
+      "section_id": "consumer",
+      "module_id": "consumer.need_ua",
+      "target_kind": "project",
+      "field_key": "category_survey",
+      "metric_name": "品类定量调研",
+      "suggested_source": "内部定量调研",
+      "required_caliber": "注明N、抽样方式、样本范围及实际日期",
+      "judgment_to_verify": "需求及品类痛点是否有定量依据",
+      "required_stage": "deep_research",
+      "default_blocking": "false",
+      "applicability": "需要验证品类痛点时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G009",
+      "section_id": "consumer",
+      "module_id": "consumer.switch",
+      "target_kind": "project",
+      "field_key": "audience_overlap",
+      "metric_name": "人群重叠度",
+      "suggested_source": "巨量云图／内部调研",
+      "required_caliber": "注明两个人群包定义、交集分母、统计期",
+      "judgment_to_verify": "跨品类人群是否重叠",
+      "required_stage": "deep_research",
+      "default_blocking": "false",
+      "applicability": "项目研究跨品类迁移时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G010",
+      "section_id": "product",
+      "module_id": "product.claim",
+      "target_kind": "definition_item",
+      "field_key": "p.name",
+      "metric_name": "产品名称偏好测试",
+      "suggested_source": "TMIC／内部问卷",
+      "required_caliber": "注明有效N、候选名及测试方法",
+      "judgment_to_verify": "命名是否支撑概念表达",
+      "required_stage": "product_validation",
+      "default_blocking": "false",
+      "applicability": "名称需要测试时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G011",
+      "section_id": "product",
+      "module_id": "product.price_spec",
+      "target_kind": "definition_item",
+      "field_key": "profit.margin",
+      "metric_name": "毛利率门槛",
+      "suggested_source": "财务／供应链",
+      "required_caliber": "注明成本范围、收入范围、费率处理及目标阶段",
+      "judgment_to_verify": "是否达到项目毛利要求",
+      "required_stage": "product_validation",
+      "default_blocking": "false",
+      "applicability": "项目纳入毛利评估时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G012",
+      "section_id": "product",
+      "module_id": "product.price_spec",
+      "target_kind": "definition_item",
+      "field_key": "profit.price_chain",
+      "metric_name": "预估价盘",
+      "suggested_source": "财务／供应链核价",
+      "required_caliber": "出厂/经销/终端各段价格分别记录",
+      "judgment_to_verify": "价盘是否满足项目要求",
+      "required_stage": "product_validation",
+      "default_blocking": "false",
+      "applicability": "项目纳入价盘评估时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G013",
+      "section_id": "consumer",
+      "module_id": "consumer.profile",
+      "target_kind": "definition_item",
+      "field_key": "position.people",
+      "metric_name": "产品人群定位数据",
+      "suggested_source": "巨量云图／内部调研",
+      "required_caliber": "明确有效N、人群包、调研版本和实际统计期",
+      "judgment_to_verify": "产品定位是否与目标需求一致",
+      "required_stage": "deep_research",
+      "default_blocking": "false",
+      "applicability": "方向人群尚待确认时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G014",
+      "section_id": "industry",
+      "module_id": "industry.market_size",
+      "target_kind": "project",
+      "field_key": "market_source",
+      "metric_name": "关键市场数据原始来源",
+      "suggested_source": "公开报告／授权研究平台／内部数据",
+      "required_caliber": "记录原表页码、统计范围、单位、时期和实际或预测",
+      "judgment_to_verify": "关键市场结论是否能回查到原始依据",
+      "required_stage": "concept_screening",
+      "default_blocking": "false",
+      "applicability": "存在关键市场数据出处缺口时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G015",
+      "section_id": "product",
+      "module_id": "product.claim",
+      "target_kind": "concept",
+      "field_key": "regulatory_review",
+      "metric_name": "原料与产品拟议宣称适用性",
+      "suggested_source": "企业法规／品控／可核查法规原文",
+      "required_caliber": "注明拟上市地区、食品类别、原料适用及拟议文字和标准有效期",
+      "judgment_to_verify": "拟议产品及表达是否满足适用要求",
+      "required_stage": "product_validation",
+      "default_blocking": "true",
+      "applicability": "涉及原料准入或健康功能声称时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G016",
+      "section_id": "product",
+      "module_id": "product.claim",
+      "target_kind": "concept",
+      "field_key": "health_target",
+      "metric_name": "营养目标与成品检测",
+      "suggested_source": "研发／品控／检测报告",
+      "required_caliber": "注明具体样品版本、检测项目、计量基准、方法及报告",
+      "judgment_to_verify": "成品是否达到拟订营养目标",
+      "required_stage": "product_validation",
+      "default_blocking": "true",
+      "applicability": "产品提出量化营养目标时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G017",
+      "section_id": "product",
+      "module_id": "product.form_texture",
+      "target_kind": "concept",
+      "field_key": "validation_plan",
+      "metric_name": "感官与关键产品体验验证",
+      "suggested_source": "研发打样／内部或目标用户测试",
+      "required_caliber": "注明样品批次、方法、目标消费者、样本量及通过条件",
+      "judgment_to_verify": "核心体验是否能被真实样品验证",
+      "required_stage": "product_validation",
+      "default_blocking": "true",
+      "applicability": "涉及差异化口感或关键体验承诺时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G018",
+      "section_id": "product",
+      "module_id": "product.price_spec",
+      "target_kind": "definition_item",
+      "field_key": "profit.retail_price",
+      "metric_name": "规格与百克价复核",
+      "suggested_source": "原始商品页／产品方案／产品经理",
+      "required_caliber": "每个规格分别记录价格、币种、净重、数量和目标百克价范围",
+      "judgment_to_verify": "产品价格与规格换算是否一致",
+      "required_stage": "deep_research",
+      "default_blocking": "false",
+      "applicability": "发现价格规格缺失或冲突时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G019",
+      "section_id": "consumer",
+      "module_id": "consumer.counterevidence",
+      "target_kind": "concept",
+      "field_key": "purchase_hypothesis",
+      "metric_name": "负向证据及购买假设核对",
+      "suggested_source": "内部研究／用户测试／可核查市场数据",
+      "required_caliber": "区分概念意向、试用反馈、实际付费或复购的口径",
+      "judgment_to_verify": "是否存在足以改变概念判断的反证",
+      "required_stage": "product_validation",
+      "default_blocking": "false",
+      "applicability": "购买假设尚无直接证据时",
+      "default_status": "pending"
+    },
+    {
+      "template_id": "G020",
+      "section_id": "product",
+      "module_id": "product.price_spec",
+      "target_kind": "definition_item",
+      "field_key": "profit.cost",
+      "metric_name": "成本结构",
+      "suggested_source": "供应链核价／财务",
+      "required_caliber": "注明规格、核价时间、原料/包材/制造等成本分项和口径",
+      "judgment_to_verify": "成本是否满足目标价格及毛利要求",
+      "required_stage": "product_validation",
+      "default_blocking": "false",
+      "applicability": "项目纳入成本评估时",
+      "default_status": "pending"
+    }
+  ],
+  "enums": {
+    "entry_type": [
+      "market_opportunity",
+      "existing_concept"
+    ],
+    "structure_variant": [
+      "A",
+      "B"
+    ],
+    "project_status": [
+      "draft",
+      "researching",
+      "review_pending",
+      "more_evidence",
+      "deep_research",
+      "completed",
+      "on_hold",
+      "archived"
+    ],
+    "claim_type": [
+      "fact",
+      "inference",
+      "hypothesis"
+    ],
+    "verification_status": [
+      "verified",
+      "reported",
+      "estimated",
+      "unverified"
+    ],
+    "evidence_strength": [
+      "high",
+      "medium",
+      "low",
+      "insufficient"
+    ],
+    "evidence_relation": [
+      "supports",
+      "partial",
+      "contradicts"
+    ],
+    "source_type": [
+      "opportunity_library",
+      "public_web",
+      "official_document",
+      "research_paper",
+      "internal_report",
+      "survey",
+      "sku_audit",
+      "attachment",
+      "historical_proposal"
+    ],
+    "metric_kind": [
+      "actual",
+      "forecast",
+      "target",
+      "survey_intent",
+      "estimate"
+    ],
+    "research_method": [
+      "UA",
+      "qualitative",
+      "quantitative",
+      "concept_test",
+      "sensory_test",
+      "lab_test",
+      "retail_audit",
+      "other",
+      "unknown"
+    ],
+    "decision_stage": [
+      "exploration",
+      "concept_screening",
+      "deep_research",
+      "product_validation"
+    ],
+    "project_decision": [
+      "proceed_validation",
+      "more_evidence",
+      "adjust",
+      "hold"
+    ],
+    "dimension": [
+      "Purpose",
+      "Product",
+      "Profit",
+      "Position",
+      "Place",
+      "Promotion"
+    ],
+    "fill_status": [
+      "missing",
+      "draft",
+      "filled_pending_review",
+      "confirmed",
+      "deferred",
+      "not_applicable"
+    ],
+    "gap_status": [
+      "pending",
+      "in_progress",
+      "filled_pending_review",
+      "confirmed",
+      "deferred",
+      "not_applicable",
+      "closed_unresolved"
+    ],
+    "target_kind": [
+      "project",
+      "finding",
+      "metric",
+      "survey",
+      "benchmark",
+      "concept",
+      "definition_item"
+    ],
+    "asset_role": [
+      "source_image",
+      "benchmark_reference",
+      "concept_illustration",
+      "prototype",
+      "test_record",
+      "other"
+    ]
+  }
+}
